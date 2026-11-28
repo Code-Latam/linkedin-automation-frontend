@@ -22,6 +22,15 @@ export default function WebinarRegistrationForm({ slug, attendeeLabel }: Registr
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    if (!linkedInUrl.trim()) {
+      setError("LinkedIn URL is required.");
+      return;
+    }
+    if (!/^https?:\/\/(www\.)?linkedin\.com\/.+/i.test(linkedInUrl.trim())) {
+      setError("Please enter a valid LinkedIn URL (e.g. https://linkedin.com/in/your-name).");
+      return;
+    }
+
     setSubmitting(true);
 
     try {
@@ -137,9 +146,12 @@ export default function WebinarRegistrationForm({ slug, attendeeLabel }: Registr
       <div>
         <label className="block text-sm font-medium text-gray-300 mb-1">LinkedIn URL</label>
         <input
-          type="text"
+          type="url"
+          required
           value={linkedInUrl}
           onChange={(e) => setLinkedInUrl(e.target.value)}
+          pattern="https?://(www\.)?linkedin\.com/.+"
+          title="Please enter a valid LinkedIn URL (e.g. https://linkedin.com/in/your-name)"
           className="w-full p-3 rounded-xl bg-white/10 text-white border border-white/20 focus:outline-none focus:border-cyan-500"
           placeholder="https://linkedin.com/in/..."
         />
