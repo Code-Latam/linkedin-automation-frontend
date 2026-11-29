@@ -25,17 +25,27 @@ type Interval = "month" | "year";
 
 type GoalType =
   | "book_meeting"
+  | "schedule_demo"
   | "email_reply"
   | "subscription"
+  | "download_resource"
+  | "referral_request"
+  | "write_article"
+  | "send_dm"
   | "follow_me"
-  | "send_dm";
+  | "custom";
 
 const GOAL_OPTIONS: { value: GoalType; label: string }[] = [
-  { value: "book_meeting", label: "Book a meeting / demo" },
+  { value: "book_meeting", label: "Book a meeting" },
+  { value: "schedule_demo", label: "Schedule a demo" },
   { value: "email_reply", label: "Get an email reply" },
   { value: "subscription", label: "Subscription signup" },
-  { value: "follow_me", label: "LinkedIn follow" },
+  { value: "download_resource", label: "Download a resource" },
+  { value: "referral_request", label: "Request a referral" },
+  { value: "write_article", label: "Write an article" },
   { value: "send_dm", label: "Send a DM" },
+  { value: "follow_me", label: "LinkedIn follow" },
+  { value: "custom", label: "Custom goal" },
 ];
 
 const LINK_FIELDS: Record<
@@ -47,10 +57,25 @@ const LINK_FIELDS: Record<
     label: "Booking link",
     placeholder: "https://cal.com/you/intro",
   },
+  schedule_demo: {
+    show: true,
+    label: "Demo booking link",
+    placeholder: "https://cal.com/you/demo",
+  },
   subscription: {
     show: true,
     label: "Checkout link",
     placeholder: "https://buy.stripe.com/...",
+  },
+  download_resource: {
+    show: true,
+    label: "Resource download link",
+    placeholder: "https://yourdomain.com/guide.pdf",
+  },
+  referral_request: {
+    show: true,
+    label: "Contact email or link",
+    placeholder: "mailto:you@company.com",
   },
   follow_me: {
     show: true,
@@ -59,6 +84,17 @@ const LINK_FIELDS: Record<
   },
   email_reply: { show: false, label: "", placeholder: "" },
   send_dm: { show: false, label: "", placeholder: "" },
+  write_article: { show: false, label: "", placeholder: "" },
+  custom: { show: false, label: "", placeholder: "" },
+};
+
+const GOAL_HINTS: Partial<Record<GoalType, string>> = {
+  email_reply: "Your agent will ask for the prospect's email address.",
+  send_dm: "Your agent will ask the prospect to accept a DM conversation.",
+  write_article:
+    "Your agent will produce a short article and get it approved by the prospect.",
+  custom:
+    "You'll be able to define exactly what counts as a conversion after signup.",
 };
 
 function OnboardingForm() {
@@ -80,6 +116,7 @@ function OnboardingForm() {
   // intentRadar = no agents -> hide goal fields
   const supportsAgents = plan !== "intentRadar";
   const linkField = LINK_FIELDS[goalType];
+  const goalHint = GOAL_HINTS[goalType];
 
   // Clear the link when switching to a goal that doesn't use it
   useEffect(() => {
@@ -213,6 +250,9 @@ function OnboardingForm() {
                     </option>
                   ))}
                 </select>
+                {goalHint && (
+                  <p className="text-xs text-gray-500 mt-1">{goalHint}</p>
+                )}
               </div>
 
               {linkField.show && (
