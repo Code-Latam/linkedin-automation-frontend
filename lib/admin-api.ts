@@ -1,4 +1,6 @@
 // lib/admin-api.ts
+
+import type { LinkedInMessaging } from '@/types/webinar';
 import axios from 'axios';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
@@ -211,4 +213,36 @@ export const adminApi = {
   getWebinarRegistrations: (id: string) => adminApiClient.get(`/webinars/${id}/registrations`),
   updateWebinarRegistration: (eventId: string, registrationId: string, data: Record<string, unknown>) =>
     adminApiClient.patch(`/webinars/${eventId}/registrations/${registrationId}`, data),
+
+  // ============================================
+  // WEBINARS — LinkedIn messaging (ADDED)
+  // ============================================
+
+  /**
+   * Get LinkedIn messaging config for an event + totals + template limits.
+   * Returns { eventId, title, startsAt, timezone, messaging, totals, limits }.
+   */
+  getWebinarLinkedInMessaging: (eventId: string) =>
+    adminApiClient.get(`/webinars/${eventId}/linkedin-messages`),
+
+  /**
+   * Full replace of the LinkedIn messaging config.
+   * Server preserves requestedAt/sentAt/stats — safe to send the whole object back.
+   */
+  updateWebinarLinkedInMessaging: (eventId: string, messaging: LinkedInMessaging) =>
+  adminApiClient.put(`/webinars/${eventId}/linkedin-messages`, messaging),
+
+  /**
+   * Request that the worker send the broadcast on its next tick (~60s).
+   * 400 if template is empty or broadcast was already sent.
+   */
+  sendWebinarLinkedInBroadcast: (eventId: string) =>
+    adminApiClient.post(`/webinars/${eventId}/linkedin-messages/broadcast/send`),
+
+  /**
+   * Clear broadcast sentAt/requestedAt/stats AND per-registrant sent markers.
+   * Use for testing or legitimate re-sends.
+   */
+  resetWebinarLinkedInBroadcast: (eventId: string) =>
+    adminApiClient.post(`/webinars/${eventId}/linkedin-messages/broadcast/reset`),
 };

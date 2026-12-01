@@ -1,5 +1,61 @@
 export type WebinarStatus = "draft" | "open" | "completed" | "cancelled";
 
+// ── LinkedIn messaging types (added) ────────────────────────────
+export interface LinkedInReminderStats {
+  sent: number;
+  failed: number;
+  skipped: number;
+}
+
+export interface LinkedInReminder {
+  key: string;
+  minutesBefore: number;
+  template: string;
+  enabled: boolean;
+  excludedRegistrationIds: string[];
+  stats: LinkedInReminderStats;
+}
+
+export interface LinkedInBroadcast {
+  enabled: boolean;
+  template: string;
+  requestedAt: string | null;
+  sentAt: string | null;
+  excludedRegistrationIds: string[];
+  stats: LinkedInReminderStats;
+}
+
+export interface LinkedInMessaging {
+  dryRun: boolean;
+  broadcast: LinkedInBroadcast;
+  reminders: LinkedInReminder[];
+}
+
+// Shape returned by GET /admin/webinars/:id/linkedin-messages
+export interface LinkedInMessagingResponse {
+  eventId: string;
+  title: string;
+  startsAt: string;
+  timezone: string;
+  messaging: LinkedInMessaging;
+  totals: { registered: number; withLinkedInUrl: number };
+  limits: { maxTemplateChars: number };
+}
+
+// Per-registrant delivery tracking (populated by the LinkedIn worker)
+export interface LinkedInDelivery {
+  providerId?: string;
+  resolvedAt?: string | null;
+  resolutionError?: string;
+  broadcastSentAt?: string | null;
+  broadcastError?: string;
+  remindersSent?: string[];
+  reminderErrors?: Record<string, string>;
+  exclusions?: string[];
+  lastAttemptAt?: string | null;
+  retryCount?: number;
+}
+
 export interface WebinarEvent {
   _id: string;
   title: string;
@@ -27,6 +83,8 @@ export interface WebinarEvent {
   occurrenceIndex?: number | null;
   // Computed by GET /admin/webinars — next upcoming occurrence of the series.
   nextOccurrenceAt?: string | null;
+  // LinkedIn DM config (added) — undefined on old events until configured.
+  linkedInMessaging?: LinkedInMessaging;
 }
 
 export interface WebinarRegistration {
@@ -41,6 +99,8 @@ export interface WebinarRegistration {
   attended: boolean;
   createdAt: string;
   updatedAt: string;
+  // Per-registrant LinkedIn delivery tracking (added)
+  linkedInDelivery?: LinkedInDelivery;
 }
 
 // Public view returned by GET /webinars/:slug
