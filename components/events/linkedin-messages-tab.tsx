@@ -13,7 +13,7 @@ import {
 } from '@/types/webinar';
 
 const PLACEHOLDER_HELP =
-  'Available: {firstName} {name} {company} {title} {eventTitle} {startsAt} {joinUrl} — max 1900 chars.';
+  'Available: {firstName} {name} {company} {title} {eventTitle} {startsAt} {joinUrl} {minutesBefore} — max 1900 chars.';
 const MAX_CHARS = 1900;
 
 interface Props {
@@ -209,7 +209,7 @@ export default function LinkedInMessagesTab({ eventId }: Props) {
         <textarea
           value={messaging.broadcast.template}
           onChange={(e) => updateBroadcast({ template: e.target.value.slice(0, MAX_CHARS) })}
-          placeholder="Hey {firstName}, thanks for registering for {eventTitle}! Join us at {joinUrl}"
+          placeholder="Hey {firstName}, our event {eventTitle} has been posponed utill further notice. However the meeting link will remain the same  {joinUrl}"
           rows={5}
           className="w-full p-3 rounded-lg bg-white text-gray-900 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
