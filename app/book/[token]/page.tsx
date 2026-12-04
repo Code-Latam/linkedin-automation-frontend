@@ -44,6 +44,7 @@ export default function BookingPage() {
 
   const [config, setConfig] = useState<Config | null>(null);
   const [slots, setSlots] = useState<Slot[]>([]);
+  const [slotsError, setSlotsError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selectedSlot, setSelectedSlot] = useState<Slot | null>(null);
@@ -76,6 +77,8 @@ export default function BookingPage() {
           if (slotsRes.ok) {
             const slotsData = await slotsRes.json();
             setSlots(slotsData.slots || []);
+          } else {
+            setSlotsError("Could not load availability. Please try again.");
           }
         }
       } catch {
@@ -148,7 +151,7 @@ export default function BookingPage() {
               <div>
                 <h2 className="font-semibold text-gray-800 mb-3">1. Pick a time</h2>
                 {days.length === 0 ? (
-                  <p className="text-gray-500">No available times in the next 3 weeks.</p>
+                  <p className="text-gray-500">{slotsError || "No available times in the next 3 weeks."}</p>
                 ) : (
                   <div className="space-y-5 max-h-96 overflow-y-auto pr-1">
                     {days.map((day) => (
@@ -183,14 +186,14 @@ export default function BookingPage() {
                     placeholder="Full name"
                     value={form.name}
                     onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                    className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+                    className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none text-gray-900 bg-white"
                   />
                   <input
                     type="email"
                     placeholder="Email"
                     value={form.email}
                     onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-                    className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+                    className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none text-gray-900 bg-white"
                   />
                 </div>
                 <textarea
@@ -198,7 +201,7 @@ export default function BookingPage() {
                   value={form.notes}
                   onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))}
                   rows={3}
-                  className="mt-3 w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none resize-y"
+                  className="mt-3 w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none resize-y text-gray-900 bg-white"
                 />
               </div>
 
