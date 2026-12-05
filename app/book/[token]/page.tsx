@@ -106,6 +106,7 @@ export default function BookingPage() {
           start: selectedSlot.start,
           end: selectedSlot.end,
           idempotencyKey: `${token}-${selectedSlot.start}`,
+          personId: new URLSearchParams(window.location.search).get("person") || null,
         }),
       });
       if (res.ok) {
