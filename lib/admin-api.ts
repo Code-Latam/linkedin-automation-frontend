@@ -245,4 +245,24 @@ export const adminApi = {
    */
   resetWebinarLinkedInBroadcast: (eventId: string) =>
     adminApiClient.post(`/webinars/${eventId}/linkedin-messages/broadcast/reset`),
+
+  // ============================================
+  // EMAIL ENRICHMENT
+  // ============================================
+
+  /**
+   * Current email-enrichment run status + last completed run.
+   */
+  getEmailEnrichmentStatus: () => adminApiClient.get('/email-enrichment/status'),
+
+  /**
+   * Aggregated daily + per-client email enrichment totals.
+   */
+  getEmailEnrichmentOverview: (params?: { days?: number }) =>
+    adminApiClient.get('/email-enrichment/overview', { params }),
+
+  /**
+   * Trigger a manual email-enrichment run now (409 if already running).
+   */
+  runEmailEnrichment: () => adminApiClient.post('/email-enrichment/run'),
 };
