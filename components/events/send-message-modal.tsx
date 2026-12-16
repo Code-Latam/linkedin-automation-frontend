@@ -9,7 +9,7 @@ import { Loader2, Send, X } from 'lucide-react';
 // Real prefill text — the user edits this before sending.
 const DEFAULT_SUBJECT = 'Thanks for your interest in our webinars';
 
-const DEFAULT_MESSAGE = `Hi [Name],
+const DEFAULT_MESSAGE = `Hi {firstName},
 
 Thank you for showing interest in our previous webinars — we really appreciate it!
 
@@ -184,7 +184,9 @@ export default function SendMessageModal({
                 />
                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
                   Sent as email body and as a LinkedIn message (to those with a profile URL).
-                  Tokens like {'{firstName}'} and {'{eventTitle}'} are substituted automatically.
+                  The first name is inserted automatically per recipient — use {'{firstName}'} if
+                  you want to reference it; other tokens: {'{eventTitle}'}, {'{startsAt}'},
+                  {'{joinUrl}'}, {'{company}'}.
                 </p>
               </div>
             </div>
