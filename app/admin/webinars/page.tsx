@@ -15,7 +15,9 @@ import {
   Trash2,
   Copy,
   Loader2,
+  Send,
 } from 'lucide-react';
+import SendMessageModal from '@/components/events/send-message-modal';
 
 const STATUSES: WebinarStatus[] = ['draft', 'open', 'completed', 'cancelled'];
 
@@ -110,6 +112,9 @@ export default function AdminWebinarsPage() {
 
   const [deleteTarget, setDeleteTarget] = useState<WebinarEvent | null>(null);
   const [deleting, setDeleting] = useState(false);
+
+  // Ad-hoc "Send Message" composer
+  const [messageTarget, setMessageTarget] = useState<WebinarEvent | null>(null);
 
   const fetchData = async () => {
     setLoading(true);
@@ -338,6 +343,13 @@ export default function AdminWebinarsPage() {
                           <Eye size={16} />
                         </Link>
                         <button
+                          onClick={() => setMessageTarget(e)}
+                          className="p-1.5 text-green-600 hover:bg-green-50 dark:hover:bg-green-900/30 rounded transition"
+                          title="Send message to registrants"
+                        >
+                          <Send size={16} />
+                        </button>
+                        <button
                           onClick={() => openEdit(e)}
                           className="p-1.5 text-amber-600 hover:bg-amber-50 dark:hover:bg-amber-900/30 rounded transition"
                           title="Edit"
@@ -550,6 +562,18 @@ export default function AdminWebinarsPage() {
             </div>
           </div>
         </div>
+      )}
+
+      {/* Ad-hoc send-message composer */}
+      {messageTarget && (
+        <SendMessageModal
+          eventId={messageTarget._id}
+          eventTitle={messageTarget.title}
+          registrantCount={messageTarget.registeredCount ?? 0}
+          linkedInCount={messageTarget.withLinkedInCount}
+          onClose={() => setMessageTarget(null)}
+          onSent={fetchData}
+        />
       )}
 
       {/* Delete confirm modal */}

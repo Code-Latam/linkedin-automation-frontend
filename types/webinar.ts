@@ -54,6 +54,8 @@ export interface LinkedInDelivery {
   exclusions?: string[];
   lastAttemptAt?: string | null;
   retryCount?: number;
+  adHocSentAt?: string | null;
+  adHocError?: string;
 }
 
 export interface WebinarEvent {
@@ -71,6 +73,7 @@ export interface WebinarEvent {
   capacity: number | null;
   remindersSent: string[];
   registeredCount?: number;
+  withLinkedInCount?: number;
   createdAt: string;
   updatedAt: string;
   // Recurring series (anchor = repeatsWeekly, generated occurrence = seriesOf).
@@ -101,6 +104,18 @@ export interface WebinarRegistration {
   updatedAt: string;
   // Per-registrant LinkedIn delivery tracking (added)
   linkedInDelivery?: LinkedInDelivery;
+  // Ad-hoc manual broadcast ("Send Message") delivery tracking (added)
+  adHocEmailSentAt?: string | null;
+  adHocEmailError?: string;
+}
+
+// Result of POST /admin/webinars/:id/send-message
+export interface SendMessageResult {
+  ok: boolean;
+  recipients: number;
+  email: { sent: number; failed: number };
+  linkedin: { sent: number; failed: number; skipped: number };
+  errors: { name: string; channel: string; error: string }[];
 }
 
 // Public view returned by GET /webinars/:slug

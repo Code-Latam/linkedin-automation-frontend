@@ -246,6 +246,21 @@ export const adminApi = {
   resetWebinarLinkedInBroadcast: (eventId: string) =>
     adminApiClient.post(`/webinars/${eventId}/linkedin-messages/broadcast/reset`),
 
+  // WEBINARS — ad-hoc "Send Message" to registrants (email + LinkedIn)
+  /**
+   * Send an admin-composed message to all registrants of one webinar.
+   * Runs synchronously; returns { recipients, email, linkedin, errors }.
+   * 400 already_sent if a message was already sent — pass force: true to resend.
+   */
+  sendWebinarMessage: (
+    eventId: string,
+    data: { subject: string; message: string; force?: boolean }
+  ) => adminApiClient.post(`/webinars/${eventId}/send-message`, data),
+
+  /** Current ad-hoc broadcast state + per-registrant delivery markers. */
+  getWebinarSendMessageStatus: (eventId: string) =>
+    adminApiClient.get(`/webinars/${eventId}/send-message/status`),
+
   // ============================================
   // EMAIL ENRICHMENT
   // ============================================

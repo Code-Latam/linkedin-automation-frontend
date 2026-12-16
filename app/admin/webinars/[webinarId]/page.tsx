@@ -7,10 +7,12 @@ import { useParams } from 'next/navigation';
 import { adminApi } from '@/lib/admin-api';
 import { useAdminRefresh } from '@/hooks/useAdminRefresh';
 import { WebinarEvent, WebinarRegistration } from '@/types/webinar';
-import { ArrowLeft, Download, RefreshCw, Users, Loader2 } from 'lucide-react';
+import { ArrowLeft, Download, RefreshCw, Users, Loader2, Send } from 'lucide-react';
 
 // ADDED: LinkedIn messaging tab
 import LinkedInMessagesTab from '@/components/events/linkedin-messages-tab';
+// ADDED: ad-hoc send-message composer
+import SendMessageModal from '@/components/events/send-message-modal';
 
 const STATUS_LABELS: Record<string, string> = {
   draft: 'Draft',
@@ -52,6 +54,7 @@ export default function AdminWebinarDetailPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [attendingId, setAttendingId] = useState<string | null>(null);
+  const [messageOpen, setMessageOpen] = useState(false);
 
   const fetchData = async () => {
     setLoading(true);
@@ -152,6 +155,13 @@ export default function AdminWebinarDetailPage() {
           <p className="text-gray-500 dark:text-gray-400 mt-1">/events/{event.slug}</p>
         </div>
         <div className="flex gap-2">
+          <button
+            onClick={() => setMessageOpen(true)}
+            className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition flex items-center gap-2"
+          >
+            <Send size={16} />
+            Send Message
+          </button>
           <button
             onClick={exportToCSV}
             className="px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition flex items-center gap-2"
@@ -301,6 +311,17 @@ export default function AdminWebinarDetailPage() {
 
       {activeTab === 'linkedin' && (
         <LinkedInMessagesTab eventId={webinarId} />
+      )}
+
+      {messageOpen && (
+        <SendMessageModal
+          eventId={webinarId}
+          eventTitle={event.title}
+          registrantCount={registrations.length}
+          linkedInCount={registrations.filter((r) => r.linkedInUrl).length}
+          onClose={() => setMessageOpen(false)}
+          onSent={fetchData}
+        />
       )}
     </div>
   );
