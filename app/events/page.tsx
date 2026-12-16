@@ -25,7 +25,7 @@ export default async function EventsPage() {
         <div className="text-center">
           <h1 className="text-4xl font-bold text-white">Webinars &amp; Events</h1>
           <p className="text-gray-400 mt-3">
-            Register for live webinars or watch recordings of past events.
+            Register for live webinars.
           </p>
         </div>
 
