@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   description:
     "Register for upcoming webinars and watch recordings of past events.",
   robots: { index: true, follow: true },
+  alternates: { canonical: "/events" },
 };
 
 export default async function EventsPage() {

@@ -1,11 +1,8 @@
 import Navbar from "@/components/landing/navbar";
 import Footer from "@/components/landing/footer";
-import type { Metadata } from "next";
+import { pagesMetaData } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | Astrolab Meeting Maker",
-  description: "Privacy policy for the Astrolab Meeting Maker Chrome extension and platform."
-};
+export const metadata = pagesMetaData.privacy;
 
 export default function Privacy() {
   return (

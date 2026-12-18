@@ -1,4 +1,12 @@
 import Navbar from "@/components/landing/navbar";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Places That Link Back to Us | Astrolab Meeting Maker",
+  description:
+    "Directory and community listings where Astrolab Meeting Maker is featured and where you can find links back to our website.",
+  alternates: { canonical: "/places-that-link-back-to-us" },
+};
 
 const backlinks = [
   {

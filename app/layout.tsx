@@ -33,9 +33,10 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  alternates: {
-    canonical: "/",
-  },
+  // NOTE: no root-level canonical here — it was inherited by every page that
+  // didn't override it, canonicalizing all of them to the homepage
+  // (GSC "Alternate page with proper canonical tag"). Each page now declares
+  // its own canonical instead.
   twitter: {
     card: "summary_large_image",
     title: mainMetadata.title || "Astrolab Meeting Maker",

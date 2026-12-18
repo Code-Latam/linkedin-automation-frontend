@@ -21,6 +21,7 @@ export async function generateMetadata({ params }: EventPageProps): Promise<Meta
     title: `${event.title} | Meeting Maker`,
     description: event.description || `Register for ${event.title}`,
     robots: { index: true, follow: true },
+    alternates: { canonical: `/events/${slug}` },
   };
 }
 
