@@ -18,6 +18,7 @@ import {
   DollarSign,
   Calendar,
   MailCheck,
+  Feather,
 } from 'lucide-react';
 
 const navItems = [
@@ -30,6 +31,7 @@ const navItems = [
   { name: 'Inbound', href: '/admin/inbound', icon: Mail },
   { name: 'Email Enrichment', href: '/admin/email-enrichment', icon: MailCheck },
   { name: 'Webinars', href: '/admin/webinars', icon: Calendar },
+  { name: 'Haiku', href: '/admin/haiku', icon: Feather },
   { name: 'Alerts', href: '/admin/alerts', icon: Bell },
 ];
 

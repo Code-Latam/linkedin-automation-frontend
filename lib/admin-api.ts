@@ -280,4 +280,30 @@ export const adminApi = {
    * Trigger a manual email-enrichment run now (409 if already running).
    */
   runEmailEnrichment: () => adminApiClient.post('/email-enrichment/run'),
+
+  // ============================================
+  // HAIKU (weekly sales haiku subscribers)
+  // ============================================
+
+  /**
+   * Subscriber counts + latest sent haiku timestamp.
+   */
+  getHaikuStats: () => adminApiClient.get('/haiku/stats'),
+
+  /**
+   * Paginated haiku subscribers with search + status filter.
+   */
+  getHaikuSubscribers: (params?: { page?: number; limit?: number; search?: string; status?: string }) =>
+    adminApiClient.get('/haiku/subscribers', { params }),
+
+  /**
+   * Set a subscriber's status ('active' or 'unsubscribed').
+   */
+  updateHaikuSubscriber: (id: string, status: 'active' | 'unsubscribed') =>
+    adminApiClient.patch(`/haiku/subscribers/${id}`, { status }),
+
+  /**
+   * Permanently remove a subscriber.
+   */
+  deleteHaikuSubscriber: (id: string) => adminApiClient.delete(`/haiku/subscribers/${id}`),
 };
