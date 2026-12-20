@@ -2,8 +2,8 @@ export interface PublicHaiku {
   id: string;
   english: string;
   japanese: string;
-  romaji: string;
   note: string;
+  action: string;
   weekOf: string | null;
   sentAt: string;
 }
@@ -12,8 +12,8 @@ interface BackendHaiku {
   _id: string;
   english: string;
   japanese: string;
-  romaji?: string;
   note?: string;
+  action?: string;
   weekOf?: string | null;
   sentAt: string;
 }
@@ -23,8 +23,8 @@ function mapHaiku(h: BackendHaiku): PublicHaiku {
     id: h._id,
     english: h.english,
     japanese: h.japanese,
-    romaji: h.romaji || "",
     note: h.note || "",
+    action: h.action || "",
     weekOf: h.weekOf || null,
     sentAt: h.sentAt,
   };

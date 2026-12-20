@@ -73,12 +73,18 @@ function HaikuCard({
       {haiku.japanese && (
         <p className="mt-4 text-gray-300">{haiku.japanese}</p>
       )}
-      {haiku.romaji && (
-        <p className="mt-1 text-sm text-gray-500">({haiku.romaji})</p>
-      )}
 
       {haiku.note && (
         <p className="mt-4 text-sm text-gray-500">— {haiku.note}</p>
+      )}
+
+      {haiku.action && (
+        <div className="mt-5 bg-blue-500/10 border border-blue-500/20 rounded-xl p-4">
+          <p className="text-xs uppercase tracking-wider text-cyan-400 font-semibold mb-1">
+            Today&apos;s action
+          </p>
+          <p className="text-white font-medium">{haiku.action}</p>
+        </div>
       )}
 
       {weekStr && (
