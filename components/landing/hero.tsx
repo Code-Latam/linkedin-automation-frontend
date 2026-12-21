@@ -16,7 +16,7 @@ export default function Hero() {
         >
             {/* Background video — remove this block to revert to the solid black hero */}
             <video
-                className="absolute inset-0 w-full h-full object-cover opacity-55"
+                className="absolute inset-0 w-full h-full object-cover opacity-90"
                 src="/robots.mp4"
                 autoPlay
                 loop
@@ -26,7 +26,7 @@ export default function Hero() {
                 aria-hidden="true"
             />
             <div
-                className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black"
+                className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/20 to-black/80"
                 aria-hidden="true"
             />
 
