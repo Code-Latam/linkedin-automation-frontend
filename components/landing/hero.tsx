@@ -8,6 +8,11 @@ import Link from "next/link";
 
 
 export default function Hero() {
+    const videoRef = React.useRef<HTMLVideoElement>(null);
+
+    React.useEffect(() => {
+        if (videoRef.current) videoRef.current.playbackRate = 0.8;
+    }, []);
 
     return (
         <section
@@ -16,6 +21,7 @@ export default function Hero() {
         >
             {/* Background video — remove this block to revert to the solid black hero */}
             <video
+                ref={videoRef}
                 className="absolute inset-0 w-full h-full object-cover opacity-90"
                 src="/robots.mp4"
                 autoPlay
