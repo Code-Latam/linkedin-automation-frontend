@@ -14,6 +14,22 @@ export default function Hero() {
             id="hero"
             className="relative min-h-screen flex items-center justify-center px-6 pt-24 pb-24 overflow-hidden"
         >
+            {/* Background video — remove this block to revert to the solid black hero */}
+            <video
+                className="absolute inset-0 w-full h-full object-cover opacity-55"
+                src="/robots.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                aria-hidden="true"
+            />
+            <div
+                className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black"
+                aria-hidden="true"
+            />
+
             <div className="max-w-6xl mx-auto text-center relative z-10">
 
                 {/* Content */}

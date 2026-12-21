@@ -24,6 +24,9 @@
 .DS_Store
 *.pem
 
+# local backup of the original (uncompressed) hero video — do not commit
+.robots_original_backup.mp4
+
 # debug
 npm-debug.log*
 yarn-debug.log*
