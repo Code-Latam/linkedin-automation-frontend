@@ -3,6 +3,7 @@ import Hero from "@/components/landing/hero";
 import Features from "@/components/landing/features";
 import Pricing from "@/components/landing/pricing";
 import InstructionalVideos from "@/components/landing/InstructionalVideos";
+import SocialProof from "@/components/landing/social-proof";
 import Contact from "@/components/landing/contact";
 import FAQ from "@/components/landing/faqs";
 import Footer from "@/components/landing/footer";
@@ -113,6 +114,7 @@ export default function Home() {
         <Features />
         <Pricing />
         <InstructionalVideos />
+        <SocialProof />
         <HowItWorks />
         <Contact />
         <FAQ />
