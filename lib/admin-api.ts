@@ -306,4 +306,24 @@ export const adminApi = {
    * Permanently remove a subscriber.
    */
   deleteHaikuSubscriber: (id: string) => adminApiClient.delete(`/haiku/subscribers/${id}`),
+
+  // ============================================
+  // REVIEWS (website reviews moderation)
+  // ============================================
+
+  /**
+   * List reviews, optionally filtered by status ('pending' | 'approved' | 'rejected').
+   */
+  getReviews: (params?: { status?: string }) => adminApiClient.get('/reviews', { params }),
+
+  /**
+   * Moderate a review: approve, reject, or return to pending.
+   */
+  updateReview: (id: string, status: 'pending' | 'approved' | 'rejected') =>
+    adminApiClient.patch(`/reviews/${id}`, { status }),
+
+  /**
+   * Permanently remove a review.
+   */
+  deleteReview: (id: string) => adminApiClient.delete(`/reviews/${id}`),
 };

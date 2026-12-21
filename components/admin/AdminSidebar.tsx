@@ -19,6 +19,7 @@ import {
   Calendar,
   MailCheck,
   Feather,
+  Star,
 } from 'lucide-react';
 
 const navItems = [
@@ -32,6 +33,7 @@ const navItems = [
   { name: 'Email Enrichment', href: '/admin/email-enrichment', icon: MailCheck },
   { name: 'Webinars', href: '/admin/webinars', icon: Calendar },
   { name: 'Haiku', href: '/admin/haiku', icon: Feather },
+  { name: 'Reviews', href: '/admin/reviews', icon: Star },
   { name: 'Alerts', href: '/admin/alerts', icon: Bell },
 ];
 
