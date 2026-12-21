@@ -54,7 +54,7 @@ export const caseStudies: CaseStudy[] = [
       {
         heading: "Early results",
         paragraphs: [
-          "During the initial deployment, the client subscribed to Meeting Maker and activated the platform. Intent Radar identified two relevant prospects matching the client's target market — both surfaced with recent buying-intent signals, including one signal that was only two days old when presented. The client received the lead details and could use them for direct outreach.",
+          "During the initial deployment, the client subscribed to Meeting Maker and activated the platform. Intent Radar identified 11 relevant prospects matching the client's target market — both surfaced with recent buying-intent signals, including one signal that was only two days old when presented. The client received the lead details and could use them for direct outreach.",
           "This demonstrated a more proactive approach to business development: identifying potential clients based not only on who they are, but also on what they are currently experiencing.",
         ],
       },
