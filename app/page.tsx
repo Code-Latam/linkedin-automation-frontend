@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Navbar from "@/components/landing/navbar";
 import Hero from "@/components/landing/hero";
 import Features from "@/components/landing/features";
@@ -118,6 +119,24 @@ export default function Home() {
         <HowItWorks />
         <Contact />
         <FAQ />
+
+        {/* Legal links band — not a nav menu item, just links at the end of the page */}
+        <section className="border-t border-gray-900/50 bg-black/40">
+          <div className="mx-auto flex max-w-7xl flex-col items-center gap-3 px-6 py-8 sm:flex-row sm:justify-between">
+            <p className="text-sm text-gray-400">
+              By using Astrolab Meeting Maker, you agree to our policies.
+            </p>
+            <div className="flex items-center gap-6">
+              <Link href="/privacy" className="text-sm font-medium text-neutral-200/80 hover:text-white hover:underline">
+                Privacy Policy
+              </Link>
+              <Link href="/terms" className="text-sm font-medium text-neutral-200/80 hover:text-white hover:underline">
+                Terms of Service
+              </Link>
+            </div>
+          </div>
+        </section>
+
         <Footer />
       </main>
     </div>
