@@ -16,6 +16,7 @@ type Config = {
   maxLeadTimeDays: number;
   hasCalendar: boolean;
   calendarIssue?: string | null;
+  backupBookingUrl?: string | null;
 };
 
 type DayGroup = { label: string; slots: Slot[] };
@@ -53,6 +54,22 @@ export default function BookingPage() {
   const [submitting, setSubmitting] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [redirecting, setRedirecting] = useState(false);
+
+  // If the host configured a backup booking URL and the calendar-backed page
+  // is broken, send the prospect there instead of dead-ending them.
+  const backupUrl = config?.backupBookingUrl || null;
+  useEffect(() => {
+    if (!backupUrl) return;
+    const broken = !config?.hasCalendar && config?.calendarIssue === "reconnect_required";
+    if (broken) {
+      setRedirecting(true);
+      const timer = setTimeout(() => {
+        window.location.href = backupUrl;
+      }, 2000);
+      return () => clearTimeout(timer);
+    }
+  }, [backupUrl, config?.hasCalendar, config?.calendarIssue]);
 
   const dateRange = useMemo(() => {
     const start = new Date();
@@ -117,7 +134,14 @@ export default function BookingPage() {
         if (data.error === "slot_unavailable") {
           setSubmitError("That time is no longer available. Please pick another.");
         } else if (data.error === "calendar_reauth_required") {
-          setSubmitError("The host's calendar connection needs to be reconnected. Please try again later or contact them directly.");
+          if (config?.backupBookingUrl) {
+            setRedirecting(true);
+            setTimeout(() => {
+              window.location.href = config.backupBookingUrl as string;
+            }, 2000);
+          } else {
+            setSubmitError("The host's calendar connection needs to be reconnected. Please try again later or contact them directly.");
+          }
         } else {
           setSubmitError("Could not book that time. Please try again.");
         }
@@ -153,9 +177,25 @@ export default function BookingPage() {
               {config.calendarIssue === "reconnect_required" ? (
                 <>
                   <p className="text-gray-700 font-medium">This booking page is temporarily unavailable.</p>
-                  <p className="text-gray-500 mt-2">
-                    The host's calendar connection needs to be reconnected. Please try again later or contact them directly.
-                  </p>
+                  {redirecting ? (
+                    <p className="text-gray-500 mt-2">
+                      Taking you to the host's backup booking page…{" "}
+                      <a href={backupUrl as string} className="text-blue-600 underline">
+                        Click here if nothing happens.
+                      </a>
+                    </p>
+                  ) : backupUrl ? (
+                    <p className="text-gray-500 mt-2">
+                      Redirecting you to the host's backup booking page…{" "}
+                      <a href={backupUrl} className="text-blue-600 underline">
+                        Click here to continue.
+                      </a>
+                    </p>
+                  ) : (
+                    <p className="text-gray-500 mt-2">
+                      The host's calendar connection needs to be reconnected. Please try again later or contact them directly.
+                    </p>
+                  )}
                 </>
               ) : (
                 <p className="text-gray-500">This booking page isn't ready to accept bookings yet. Please check back later.</p>
