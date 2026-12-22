@@ -16,6 +16,7 @@ import {
   Copy,
   Loader2,
   Send,
+  Check,
 } from 'lucide-react';
 import SendMessageModal from '@/components/events/send-message-modal';
 
@@ -116,6 +117,33 @@ export default function AdminWebinarsPage() {
   // Ad-hoc "Send Message" composer
   const [messageTarget, setMessageTarget] = useState<WebinarEvent | null>(null);
 
+  // Global email signature (applies to ALL webinar emails)
+  const [signature, setSignature] = useState('');
+  const [signatureSaving, setSignatureSaving] = useState(false);
+  const [signatureSaved, setSignatureSaved] = useState(false);
+
+  const fetchSignature = async () => {
+    try {
+      const res = await adminApi.getWebinarEmailSignature();
+      setSignature(res.data.signature || '');
+    } catch {
+      // Non-critical — signature section just stays empty.
+    }
+  };
+
+  const saveSignature = async () => {
+    setSignatureSaving(true);
+    try {
+      await adminApi.updateWebinarEmailSignature(signature);
+      setSignatureSaved(true);
+      setTimeout(() => setSignatureSaved(false), 2000);
+    } catch {
+      alert('Failed to save signature');
+    } finally {
+      setSignatureSaving(false);
+    }
+  };
+
   const fetchData = async () => {
     setLoading(true);
     setError(null);
@@ -133,6 +161,7 @@ export default function AdminWebinarsPage() {
 
   useEffect(() => {
     fetchData();
+    fetchSignature();
   }, []);
 
   const openCreate = () => {
@@ -274,6 +303,35 @@ export default function AdminWebinarsPage() {
             New Webinar
           </button>
         </div>
+      </div>
+
+      {/* Global email signature — appended to all webinar emails */}
+      <div className="mb-6 border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 shadow-sm p-5">
+        <div className="flex justify-between items-start flex-wrap gap-3">
+          <div>
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Email signature</h2>
+            <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+              Appended to all webinar emails — registration confirmations, reminders, and
+              messages you send. Applies to every webinar, existing and future. Leave blank
+              for no signature.
+            </p>
+          </div>
+          <button
+            onClick={saveSignature}
+            disabled={signatureSaving}
+            className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition flex items-center gap-2 disabled:opacity-50"
+          >
+            {signatureSaving ? <Loader2 size={16} className="animate-spin" /> : signatureSaved ? <Check size={16} /> : null}
+            {signatureSaved ? 'Saved' : 'Save signature'}
+          </button>
+        </div>
+        <textarea
+          value={signature}
+          onChange={(e) => setSignature(e.target.value)}
+          rows={4}
+          placeholder={'Best regards,\nSteven\nsteven@meetingmaker.tech'}
+          className="mt-3 w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none resize-y"
+        />
       </div>
 
       <div className="border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 shadow-sm overflow-hidden">

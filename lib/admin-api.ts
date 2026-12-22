@@ -262,6 +262,16 @@ export const adminApi = {
     adminApiClient.get(`/webinars/${eventId}/send-message/status`),
 
   // ============================================
+  // WEBINAR GLOBAL SETTINGS
+  // ============================================
+
+  getWebinarEmailSignature: () =>
+    adminApiClient.get('/webinars/settings/signature'),
+
+  updateWebinarEmailSignature: (signature: string) =>
+    adminApiClient.put('/webinars/settings/signature', { signature }),
+
+  // ============================================
   // EMAIL ENRICHMENT
   // ============================================
 
