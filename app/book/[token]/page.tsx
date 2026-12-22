@@ -15,6 +15,7 @@ type Config = {
   minLeadTimeMinutes: number;
   maxLeadTimeDays: number;
   hasCalendar: boolean;
+  calendarIssue?: string | null;
 };
 
 type DayGroup = { label: string; slots: Slot[] };
@@ -113,7 +114,13 @@ export default function BookingPage() {
         setConfirmed(true);
       } else {
         const data = await res.json().catch(() => ({}));
-        setSubmitError(data.error === "slot_unavailable" ? "That time is no longer available. Please pick another." : "Could not book that time. Please try again.");
+        if (data.error === "slot_unavailable") {
+          setSubmitError("That time is no longer available. Please pick another.");
+        } else if (data.error === "calendar_reauth_required") {
+          setSubmitError("The host's calendar connection needs to be reconnected. Please try again later or contact them directly.");
+        } else {
+          setSubmitError("Could not book that time. Please try again.");
+        }
       }
     } catch {
       setSubmitError("Could not reach the booking service. Please try again.");
@@ -142,8 +149,17 @@ export default function BookingPage() {
           {error && <p className="text-center text-gray-500">{error}</p>}
 
           {!loading && !error && !confirmed && config && !config.hasCalendar && (
-            <div className="bg-white rounded-2xl border border-gray-200 p-8 text-center text-gray-500">
-              This booking page isn't ready to accept bookings yet. Please check back later.
+            <div className="bg-white rounded-2xl border border-gray-200 p-8 text-center">
+              {config.calendarIssue === "reconnect_required" ? (
+                <>
+                  <p className="text-gray-700 font-medium">This booking page is temporarily unavailable.</p>
+                  <p className="text-gray-500 mt-2">
+                    The host's calendar connection needs to be reconnected. Please try again later or contact them directly.
+                  </p>
+                </>
+              ) : (
+                <p className="text-gray-500">This booking page isn't ready to accept bookings yet. Please check back later.</p>
+              )}
             </div>
           )}
 
