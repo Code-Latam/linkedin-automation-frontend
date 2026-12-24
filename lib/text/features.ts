@@ -1,8 +1,8 @@
 
 export const featuresText = {
     header: {
-        title: "Replace an entire sales and marketing department with one AI platform.",
-        subtitle: "High intent leads, Marketing, sales, prospect research, CRM, and customer engagement work together automatically while your team focuses only on closing deals."
+        title: "Create you entire sales and marketing team with one AI platform.",
+        subtitle: "High intent leads, Marketing, sales, prospect research, CRM, and customer engagement work together automatically while you focus only on closing deals."
     },
 
     
