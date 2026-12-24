@@ -237,7 +237,7 @@ function OnboardingForm() {
             <>
               <div>
                 <label className="block text-xs text-gray-400 mb-1">
-                  What should your agents aim for?
+                  What will be the goal for your agents?
                 </label>
                 <select
                   value={goalType}
