@@ -37,14 +37,14 @@ export default function InstructionalVideos() {
                         <div className="aspect-video w-full rounded-xl overflow-hidden bg-black">
                             <iframe
                                 className="w-full h-full"
-                                src="https://www.youtube.com/@meetingmaker"
+                                src="https://www.youtube.com/embed/videoseries?list=PLDRPlpFo-sPU"
                                 title="Instructional Guides"
                                 frameBorder="0"
                                 allowFullScreen
                             />
                         </div>
                         <h3 className="text-lg font-semibold text-white">
-                            How to read your Meeting Maker dashboard
+                            Instructional Guides
                         </h3>
                     </div>
                 
