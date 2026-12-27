@@ -20,7 +20,7 @@ export default function InstructionalVideos() {
                         <div className="aspect-video w-full rounded-xl overflow-hidden bg-black">
                             <iframe
                                 className="w-full h-full"
-                                src="https://www.youtube.com/embed/uu9_BWFRmwc"
+                                src="https://www.youtube.com/embed/v3A3dt7w18A"
                                 title="General Overview of The Meeting Maker"
                                 frameBorder="0"
                                 allowFullScreen
@@ -31,77 +31,14 @@ export default function InstructionalVideos() {
                         </h3>
                     </div>
 
-                    {/* Video 1.2 */}
-                    <div className="space-y-4">
-                        <div className="aspect-video w-full rounded-xl overflow-hidden bg-black">
-                            <iframe
-                                className="w-full h-full"
-                                src="https://www.youtube.com/embed/sEJG-_6C0c4"
-                                title="How to Find High-Intent Buyers Automatically (Intent Radar Tutorial)"
-                                frameBorder="0"
-                                allowFullScreen
-                            />
-                        </div>
-                        <h3 className="text-lg font-semibold text-white">
-                            How to Find High-Intent Buyers Automatically (Intent Radar Tutorial)
-                        </h3>
-                    </div>
-
-                    {/* Video 2 */}
-                    <div className="space-y-4">
-                        <div className="aspect-video w-full rounded-xl overflow-hidden bg-black">
-                            <iframe
-                                className="w-full h-full"
-                                src="https://www.youtube.com/embed/_DDo2W2iTto&t=20s"
-                                title="How to setup your Meeting Maker agents for success"
-                                frameBorder="0"
-                                allowFullScreen
-                            />
-                        </div>
-                        <h3 className="text-lg font-semibold text-white">
-                            How to setup your Meeting Maker agents for success
-                        </h3>
-                    </div>
-
-                    {/* Video 3 */}
-                    <div className="space-y-4">
-                        <div className="aspect-video w-full rounded-xl overflow-hidden bg-black">
-                            <iframe
-                                className="w-full h-full"
-                                src="https://www.youtube.com/embed/rbLqj2U-3Gg"
-                                title="How to setup Meeting Maker campaigns for marketing"
-                                frameBorder="0"
-                                allowFullScreen
-                            />
-                        </div>
-                        <h3 className="text-lg font-semibold text-white">
-                            How to setup Meeting Maker campaigns for marketing
-                        </h3>
-                    </div>
-
-                    {/* Video 4 */}
-                    <div className="space-y-4">
-                        <div className="aspect-video w-full rounded-xl overflow-hidden bg-black">
-                            <iframe
-                                className="w-full h-full"
-                                src="https://www.youtube.com/embed/ZWfAKzQZNXU"
-                                title="How to setup Meeting Maker Campaigns for outreach"
-                                frameBorder="0"
-                                allowFullScreen
-                            />
-                        </div>
-                        <h3 className="text-lg font-semibold text-white">
-                            How to setup Meeting Maker Campaigns for outreach
-                        </h3>
-                    </div>
 
                     {/* Video 5 */}
                     <div className="space-y-4">
                         <div className="aspect-video w-full rounded-xl overflow-hidden bg-black">
                             <iframe
                                 className="w-full h-full"
-                                src="https://www.youtube.com/embed/gr1KXkcBHKQ"
-                                title="How to read your Meeting Maker dashboard"
+                                src="https://www.youtube.com/@meetingmaker"
+                                title="Instructional Guides"
                                 frameBorder="0"
                                 allowFullScreen
                             />
