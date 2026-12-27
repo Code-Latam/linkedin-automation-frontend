@@ -109,6 +109,7 @@ function OnboardingForm() {
 
   const plan = (searchParams.get("plan") || "meetingMaker") as Plan;
   const interval = (searchParams.get("interval") || "month") as Interval;
+  const wantsTrial = searchParams.get("trial") === "1";
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

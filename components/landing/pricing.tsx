@@ -27,6 +27,12 @@ const WHOP_URLS: Record<string, Record<string, string | undefined>> = {
   },
 };
 
+// Free-trial checkout (14-day trial, card on file, charged at trial end).
+// Monthly Meeting Maker only — Intent Radar and Agency have no trial.
+const TRIAL_CHECKOUT_URL = process.env.NEXT_PUBLIC_WHOP_PREMIUM_TRIAL_MONTHLY;
+
+const TRIAL_DAYS = 14;
+
 type Plan = "intentRadar" | "meetingMaker" | "agency";
 type UrlPlanKey = Plan | "meetingMakerManaged";
 type Interval = "month" | "year";
@@ -81,6 +87,31 @@ export default function Pricing() {
 
     window.location.href = url.toString();
   };
+
+  // Free trial: monthly Meeting Maker only, base plan (no managed service).
+  // Logged-out visitors go through onboarding, where the trial signup happens.
+  const handleTrial = (plan: Plan) => {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      router.push(`/onboarding?plan=${plan}&interval=month&trial=1`);
+      return;
+    }
+
+    if (!TRIAL_CHECKOUT_URL) {
+      alert("The free trial is not configured yet.");
+      return;
+    }
+
+    const url = new URL(TRIAL_CHECKOUT_URL);
+    const email = localStorage.getItem("email");
+    if (email) url.searchParams.set("email", email);
+    window.location.href = url.toString();
+  };
+
+  // A trial option exists for this plan (monthly Meeting Maker only)
+  const trialAvailable = (plan: Plan) =>
+    plan === "meetingMaker" && Boolean(TRIAL_CHECKOUT_URL);
 
   const planKeys: Plan[] = ["intentRadar", "meetingMaker", "agency"];
 
@@ -262,6 +293,29 @@ export default function Pricing() {
                   >
                     {plan.cta}
                   </button>
+
+                  {trialAvailable(planKey) && (
+                    <>
+                      <div className="flex items-center gap-3 my-3">
+                        <div className="flex-1 border-t border-white/10" />
+                        <span className="text-xs text-gray-500">or</span>
+                        <div className="flex-1 border-t border-white/10" />
+                      </div>
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleTrial(planKey);
+                        }}
+                        className="w-full inline-flex items-center justify-center text-green-400 font-semibold py-3 px-6 rounded-xl border border-green-500/30 bg-green-500/10 hover:bg-green-500/20 transition-all duration-300"
+                      >
+                        Start {TRIAL_DAYS}-day free trial
+                      </button>
+                      <p className="text-xs text-gray-500 text-center mt-2">
+                        Full access for {TRIAL_DAYS} days — your card is charged
+                        automatically after the trial unless you cancel.
+                      </p>
+                    </>
+                  )}
 
                   {!isLoggedIn && isSelected && planKey !== "agency" && (
                     <p className="text-xs text-gray-400 text-center mt-2">
