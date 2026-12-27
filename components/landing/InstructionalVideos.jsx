@@ -20,7 +20,7 @@ export default function InstructionalVideos() {
                         <div className="aspect-video w-full rounded-xl overflow-hidden bg-black">
                             <iframe
                                 className="w-full h-full"
-                                src="https://www.youtube.com/embed/v3A3dt7w18A"
+                                src="https://www.youtube.com/embed/uu9_BWFRmwc"
                                 title="General Overview of The Meeting Maker"
                                 frameBorder="0"
                                 allowFullScreen
@@ -31,23 +31,29 @@ export default function InstructionalVideos() {
                         </h3>
                     </div>
 
-
-                    {/* Video 5 */}
+                    {/* Instructional Guides — linked card that opens YouTube in a new tab */}
                     <div className="space-y-4">
-                        <div className="aspect-video w-full rounded-xl overflow-hidden bg-black">
-                            <iframe
-                                className="w-full h-full"
-                                src="https://www.youtube.com/embed/videoseries?list=PLDRPlpFo-sPU"
-                                title="Instructional Guides"
-                                frameBorder="0"
-                                allowFullScreen
+                        <a
+                            href="https://www.youtube.com/@meetingmaker/playlists"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group relative block aspect-video w-full rounded-xl overflow-hidden bg-black"
+                        >
+                            <img
+                                src="https://img.youtube.com/vi/v3A3dt7w18A/maxresdefault.jpg"
+                                alt="Instructional Guides on YouTube"
+                                className="w-full h-full object-cover opacity-80 transition group-hover:opacity-100 group-hover:scale-105"
                             />
-                        </div>
+                            <div className="absolute inset-0 flex items-center justify-center">
+                                <span className="flex items-center gap-2 rounded-full bg-red-600 px-6 py-3 text-white font-semibold transition group-hover:bg-red-700">
+                                    ▶ Watch on YouTube
+                                </span>
+                            </div>
+                        </a>
                         <h3 className="text-lg font-semibold text-white">
                             Instructional Guides
                         </h3>
                     </div>
-                
 
                 </div>
 
