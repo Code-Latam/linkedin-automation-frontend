@@ -6,7 +6,7 @@ export default function InstructionalVideos() {
                 {/* Header */}
                 <div className="text-center mb-16">
                     <h2 className="text-3xl sm:text-4xl font-semibold text-white mb-4">
-                        Instructional Videos
+                        Meeting Maker Videos
                     </h2>
                     <p className="text-gray-400 max-w-2xl mx-auto">
                         Learn how to get the most out of Meeting Maker with step-by-step walkthroughs.

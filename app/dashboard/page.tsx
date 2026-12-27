@@ -33,6 +33,12 @@ const WHOP_URLS: Record<string, Record<string, string | undefined>> = {
   },
 };
 
+// Free-trial checkout (card on file, charged when the trial ends).
+// Monthly only — Intent Radar and Agency have no trial.
+const TRIAL_CHECKOUT_URL = process.env.NEXT_PUBLIC_WHOP_PREMIUM_TRIAL_MONTHLY;
+
+const TRIAL_DAYS = 14;
+
 type Plan = "intentRadar" | "meetingMaker" | "agency";
 type UrlPlanKey = Plan | "meetingMakerManaged";
 type Interval = "month" | "year";
@@ -175,6 +181,20 @@ export default function DashboardPage() {
     window.location.href = url.toString();
   };
 
+  // Resume/start a free trial (monthly Meeting Maker only, never used yet)
+  const handleTrial = () => {
+    if (!TRIAL_CHECKOUT_URL) {
+      alert("The free trial is not configured yet.");
+      return;
+    }
+
+    setLoading(true);
+    const url = new URL(TRIAL_CHECKOUT_URL);
+    const email = localStorage.getItem("email") || user?.user?.email;
+    if (email) url.searchParams.set("email", email);
+    window.location.href = url.toString();
+  };
+
   const handleLogout = () => {
     localStorage.removeItem("token");
     router.push("/");
@@ -192,10 +212,6 @@ export default function DashboardPage() {
     switch (plan) {
       case "free":
         return "No Plan";
-      case "postboost":
-        return "🚀 Post Boost";
-      case "marketing":
-        return "📊 Marketing";
       case "premium":
         return "🎯 Meeting Maker";
       case "agency":
@@ -208,17 +224,27 @@ export default function DashboardPage() {
   };
 
   const hasWhopMembership = !!user.client?.whopMembershipId;
-  const isPaidPlan = [
-    "postboost",
-    "marketing",
-    "premium",
-    "agency",
-    "enterprise",
-  ].includes(user.client?.plan);
-  const hasValidSubscription = hasWhopMembership && isPaidPlan;
+  const isPaidPlan = ["premium", "agency", "enterprise"].includes(
+    user.client?.plan
+  );
+  const isTrialing = user.client?.subscriptionStatus === "trialing";
+  const hasValidSubscription = (hasWhopMembership && isPaidPlan) || isTrialing;
+  const trialUsed = user.client?.trialUsed === true;
 
   const hasIntentRadar = user.client?.leadGenSubscribed === true;
   const hasManagedService = user.client?.managedService === true;
+
+  const trialEndDate = user.client?.trialEndsAt
+    ? new Date(user.client.trialEndsAt).toLocaleDateString()
+    : null;
+
+  // Free users who haven't used their trial can (re)start it from here —
+  // covers people who registered but abandoned the Whop trial checkout.
+  const canStartTrial =
+    !hasValidSubscription &&
+    !trialUsed &&
+    user.client?.plan === "free" &&
+    Boolean(TRIAL_CHECKOUT_URL);
 
   const meetingMakerMonthly = managedCheckbox ? "$399/mo" : "$199/mo";
   const meetingMakerYearly = managedCheckbox ? "$3,830/yr" : "$1,910/yr";
@@ -253,8 +279,6 @@ export default function DashboardPage() {
                 className={`
                 px-2 py-1 rounded-full text-xs font-medium ml-2
                 ${user.client?.plan === "free" ? "bg-gray-600 text-gray-200" : ""}
-                ${user.client?.plan === "postboost" ? "bg-purple-600 text-white" : ""}
-                ${user.client?.plan === "marketing" ? "bg-cyan-600 text-white" : ""}
                 ${user.client?.plan === "premium" ? "bg-amber-600 text-white" : ""}
                 ${user.client?.plan === "agency" ? "bg-purple-600 text-white" : ""}
                 ${user.client?.plan === "enterprise" ? "bg-purple-600 text-white" : ""}
@@ -285,6 +309,33 @@ export default function DashboardPage() {
               </p>
             )}
 
+            {isTrialing && (
+              <div className="mt-6 p-4 bg-green-500/10 border border-green-500/30 rounded-lg">
+                <p className="text-green-400 font-semibold">
+                  🎁 Free trial active
+                  {trialEndDate && (
+                    <> — your card will be charged on {trialEndDate}</>
+                  )}
+                </p>
+                <p className="text-sm text-gray-400 mt-1">
+                  You have full access to Meeting Maker (including Intent
+                  Radar). Cancel anytime before the trial ends and you won&apos;t
+                  be charged.
+                </p>
+              </div>
+            )}
+
+            {!hasValidSubscription && trialUsed && user.client?.plan === "free" && (
+              <div className="mt-6 p-4 bg-gray-500/10 border border-gray-500/30 rounded-lg">
+                <p className="text-gray-300 font-semibold">
+                  Your free trial has already been used.
+                </p>
+                <p className="text-sm text-gray-400 mt-1">
+                  Choose a paid plan below to continue using Meeting Maker.
+                </p>
+              </div>
+            )}
+
             {!hasValidSubscription && (
               <div className="mt-6 space-y-4">
                 <p className="text-sm text-gray-400">
@@ -292,6 +343,30 @@ export default function DashboardPage() {
                     ? "Choose your plan:"
                     : "You need to subscribe to a plan:"}
                 </p>
+
+                {canStartTrial && (
+                  <div className="p-4 bg-green-500/10 rounded-lg border border-green-500/30">
+                    <div className="flex items-center justify-between gap-4">
+                      <div>
+                        <h4 className="font-semibold text-white">
+                          🎁 Start your {TRIAL_DAYS}-day free trial
+                        </h4>
+                        <p className="text-sm text-gray-400">
+                          Full access to Meeting Maker (including Intent Radar).
+                          Your card is charged automatically after {TRIAL_DAYS}{" "}
+                          days unless you cancel.
+                        </p>
+                      </div>
+                      <button
+                        onClick={() => handleTrial()}
+                        disabled={loading}
+                        className="px-4 py-2 bg-green-600/20 border border-green-500/30 hover:bg-green-600/30 rounded-lg text-green-400 font-semibold transition disabled:opacity-50 text-sm whitespace-nowrap"
+                      >
+                        Start free trial
+                      </button>
+                    </div>
+                  </div>
+                )}
 
                 <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl p-1 w-fit">
                   <button

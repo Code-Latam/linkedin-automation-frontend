@@ -75,6 +75,7 @@ export const pricingText: PricingText = {
         "SEO AI Employee handles articles on website and posting",
         "Unlimited AI marketing team members per account",
         "Priority 24 hours max SLA through email",
+        "14-day free trial on the monthly plan — cancel anytime before it ends",
       ],
       cta: "Subscribe",
       badge: "BEST VALUE",
@@ -109,5 +110,5 @@ export const pricingText: PricingText = {
     "24/7 support",
   ],
   disclaimer:
-    "*Respects Your Business or Social network daily limits and terms of service. Yearly plans include a 20% discount.",
+    "*Respects Your Business or Social network daily limits and terms of service. Yearly plans include a 20% discount. A 14-day free trial is available on the monthly Meeting Maker plan (one per email).",
 };

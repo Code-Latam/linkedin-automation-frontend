@@ -20,6 +20,12 @@ const WHOP_URLS: Record<string, Record<string, string | undefined>> = {
   },
 };
 
+// Free-trial checkout (14-day trial, card on file, charged at trial end).
+// Monthly only — Intent Radar and Agency have no trial.
+const TRIAL_CHECKOUT_URL = process.env.NEXT_PUBLIC_WHOP_PREMIUM_TRIAL_MONTHLY;
+
+const TRIAL_DAYS = 14;
+
 type Plan = "intentRadar" | "meetingMaker" | "agency";
 type Interval = "month" | "year";
 
@@ -111,12 +117,19 @@ function OnboardingForm() {
   const [goalType, setGoalType] = useState<GoalType>("book_meeting");
   const [fulfillmentLink, setFulfillmentLink] = useState("");
   const [loading, setLoading] = useState(false);
+  const [submittingTrial, setSubmittingTrial] = useState(false);
   const [error, setError] = useState("");
 
   // intentRadar = no agents -> hide goal fields
   const supportsAgents = plan !== "intentRadar";
   const linkField = LINK_FIELDS[goalType];
   const goalHint = GOAL_HINTS[goalType];
+
+  // Free trial: monthly Meeting Maker only — never Intent Radar or Agency
+  const trialUrl =
+    interval === "month" && plan === "meetingMaker"
+      ? TRIAL_CHECKOUT_URL
+      : undefined;
 
   // Clear the link when switching to a goal that doesn't use it
   useEffect(() => {
@@ -125,8 +138,18 @@ function OnboardingForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    await registerAndCheckout(false);
+  };
+
+  const handleTrialSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await registerAndCheckout(true);
+  };
+
+  const registerAndCheckout = async (useTrial: boolean) => {
     setError("");
-    setLoading(true);
+    if (useTrial) setSubmittingTrial(true);
+    else setLoading(true);
 
     try {
       const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -157,12 +180,21 @@ function OnboardingForm() {
       );
 
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Registration failed");
+      if (!res.ok) {
+        if (data.error === "trial_already_used") {
+          throw new Error(
+            "This email has already been used for a free trial. Please log in or contact support."
+          );
+        }
+        throw new Error(data.error || "Registration failed");
+      }
 
       localStorage.setItem("token", data.token);
       localStorage.setItem("email", email);
 
-      const checkoutBase = WHOP_URLS[plan]?.[interval];
+      const checkoutBase = useTrial
+        ? trialUrl
+        : WHOP_URLS[plan]?.[interval];
       if (checkoutBase) {
         const url = new URL(checkoutBase);
         url.searchParams.set("email", email);
@@ -176,6 +208,7 @@ function OnboardingForm() {
       setError(message);
     } finally {
       setLoading(false);
+      setSubmittingTrial(false);
     }
   };
 
@@ -275,13 +308,44 @@ function OnboardingForm() {
             </>
           )}
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold py-3 rounded-lg hover:opacity-90 transition disabled:opacity-50"
-          >
-            {loading ? "Creating account..." : "Create account"}
-          </button>
+          {trialUrl ? (
+            <div className="space-y-3">
+              <button
+                type="button"
+                onClick={handleTrialSubmit}
+                disabled={loading || submittingTrial}
+                className="w-full bg-gradient-to-r from-green-500 to-emerald-600 text-white font-semibold py-3 rounded-lg hover:opacity-90 transition disabled:opacity-50"
+              >
+                {submittingTrial
+                  ? "Creating account..."
+                  : `Start ${TRIAL_DAYS}-day free trial`}
+              </button>
+              <p className="text-xs text-gray-500 text-center">
+                Full access for {TRIAL_DAYS} days. Your card is charged
+                automatically after the trial unless you cancel.
+              </p>
+              <div className="flex items-center gap-3">
+                <div className="flex-1 border-t border-white/10" />
+                <span className="text-xs text-gray-500">or</span>
+                <div className="flex-1 border-t border-white/10" />
+              </div>
+              <button
+                type="submit"
+                disabled={loading || submittingTrial}
+                className="w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold py-3 rounded-lg hover:opacity-90 transition disabled:opacity-50"
+              >
+                {loading ? "Creating account..." : "Create account"}
+              </button>
+            </div>
+          ) : (
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold py-3 rounded-lg hover:opacity-90 transition disabled:opacity-50"
+            >
+              {loading ? "Creating account..." : "Create account"}
+            </button>
+          )}
         </form>
 
         <p className="text-gray-400 text-sm mt-6 text-center">

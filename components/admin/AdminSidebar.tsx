@@ -12,7 +12,6 @@ import {
   Activity,
   Mail,
   Bell,
-  Settings,
   ChevronLeft,
   ChevronRight,
   DollarSign,
