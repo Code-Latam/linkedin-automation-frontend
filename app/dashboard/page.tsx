@@ -146,13 +146,13 @@ export default function DashboardPage() {
   };
 
   const handleManageSubscription = () => {
-    const email = localStorage.getItem("email") || user?.user?.email || "";
-
-    alert(
-      "To manage or cancel your subscription, please contact support at:\n\n" +
-        "support@meetingmaker.tech\n\n" +
-        "Include the email you subscribed with: " +
-        email
+    // Whop billing portal — members manage/cancel their subscription here.
+    // Direct link pattern: https://whop.com/@me/settings/orders/ (Whop prompts
+    // for login if the member isn't signed in).
+    window.open(
+      "https://whop.com/@me/settings/orders/",
+      "_blank",
+      "noopener,noreferrer"
     );
   };
 
@@ -543,7 +543,8 @@ export default function DashboardPage() {
                     Manage Subscription
                   </button>
                   <p className="text-xs text-gray-400 mt-2 text-center">
-                    Contact support to upgrade, downgrade, or cancel
+                    Opens Whop&apos;s billing portal — manage payment, invoices,
+                    or cancel your subscription there
                   </p>
                 </div>
               </div>
