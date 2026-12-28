@@ -111,6 +111,15 @@ export default function Footer() {
         >
             Terms of Service
         </a>
+
+        <span>|</span>
+
+        <a
+            href="/dpa"
+            className="hover:underline text-neutral-200/80 hover:text-white"
+        >
+            Data Processing Agreement
+        </a>
     </div>
 </div>
         </footer>

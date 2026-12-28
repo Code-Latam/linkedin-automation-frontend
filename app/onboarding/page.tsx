@@ -120,6 +120,7 @@ function OnboardingForm() {
   const [loading, setLoading] = useState(false);
   const [submittingTrial, setSubmittingTrial] = useState(false);
   const [error, setError] = useState("");
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
 
   // intentRadar = no agents -> hide goal fields
   const supportsAgents = plan !== "intentRadar";
@@ -149,6 +150,10 @@ function OnboardingForm() {
 
   const registerAndCheckout = async (useTrial: boolean) => {
     setError("");
+    if (!acceptedTerms) {
+      setError("Please agree to the Terms of Service and Privacy Policy.");
+      return;
+    }
     if (useTrial) setSubmittingTrial(true);
     else setLoading(true);
 
@@ -160,6 +165,7 @@ function OnboardingForm() {
         password,
         name: companyName,
         timezone,
+        acceptedTerms: true,
       };
 
       if (website.trim()) body.website = website.trim();
@@ -185,6 +191,11 @@ function OnboardingForm() {
         if (data.error === "trial_already_used") {
           throw new Error(
             "This email has already been used for a free trial. Please log in or contact support."
+          );
+        }
+        if (data.error === "consent_required") {
+          throw new Error(
+            "Please agree to the Terms of Service and Privacy Policy to continue."
           );
         }
         throw new Error(data.error || "Registration failed");
@@ -309,12 +320,42 @@ function OnboardingForm() {
             </>
           )}
 
+          <label className="flex items-start gap-3 text-sm text-gray-300">
+            <input
+              type="checkbox"
+              checked={acceptedTerms}
+              onChange={(e) => setAcceptedTerms(e.target.checked)}
+              className="mt-1 h-4 w-4 rounded border-white/20 bg-black/50 text-cyan-500 focus:ring-cyan-500"
+            />
+            <span>
+              I agree to the{" "}
+              <a
+                href="/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-cyan-400 hover:underline"
+              >
+                Terms of Service
+              </a>{" "}
+              and{" "}
+              <a
+                href="/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-cyan-400 hover:underline"
+              >
+                Privacy Policy
+              </a>
+              .
+            </span>
+          </label>
+
           {trialUrl ? (
             <div className="space-y-3">
               <button
                 type="button"
                 onClick={handleTrialSubmit}
-                disabled={loading || submittingTrial}
+                disabled={loading || submittingTrial || !acceptedTerms}
                 className="w-full bg-gradient-to-r from-green-500 to-emerald-600 text-white font-semibold py-3 rounded-lg hover:opacity-90 transition disabled:opacity-50"
               >
                 {submittingTrial
@@ -332,7 +373,7 @@ function OnboardingForm() {
               </div>
               <button
                 type="submit"
-                disabled={loading || submittingTrial}
+                disabled={loading || submittingTrial || !acceptedTerms}
                 className="w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold py-3 rounded-lg hover:opacity-90 transition disabled:opacity-50"
               >
                 {loading ? "Creating account..." : "Create account"}
@@ -341,7 +382,7 @@ function OnboardingForm() {
           ) : (
             <button
               type="submit"
-              disabled={loading}
+              disabled={loading || !acceptedTerms}
               className="w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold py-3 rounded-lg hover:opacity-90 transition disabled:opacity-50"
             >
               {loading ? "Creating account..." : "Create account"}

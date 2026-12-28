@@ -4,7 +4,8 @@ import { pagesMetaData } from "@/lib/metadata";
 
 export const metadata = pagesMetaData.terms;
 
-const UPDATED = "December 21, 2026";
+const UPDATED = "December 28, 2026";
+const VERSION = "2026-12-28";
 
 export default function Terms() {
   return (
@@ -13,7 +14,9 @@ export default function Terms() {
 
       <main className="mx-auto max-w-3xl px-6 pt-32 pb-20">
         <h1 className="text-4xl font-bold mb-2 text-white">Terms of Service</h1>
-        <p className="text-sm text-gray-400 mb-8">Last updated: {UPDATED}</p>
+        <p className="text-sm text-gray-400 mb-8">
+          Last updated: {UPDATED} · Version {VERSION}
+        </p>
 
         <p className="mb-6 text-gray-300">
           Welcome to Astrolab Meeting Maker. By creating an account or using our
@@ -99,12 +102,25 @@ export default function Terms() {
 
         <section className="mb-8">
           <h2 className="text-2xl font-bold mb-2 text-blue-400">7. Fees and Billing</h2>
-          <p className="text-gray-300">
+          <p className="mb-3 text-gray-300">
             Paid plans are billed in advance according to the pricing you selected
-            at signup. Fees are non-refundable except where required by law. We
-            may change pricing with notice; continued use after a price change
-            constitutes acceptance. You are responsible for all taxes associated
-            with your use of the Service.
+            at signup. We may change pricing with notice; continued use after a
+            price change constitutes acceptance. You are responsible for all taxes
+            associated with your use of the Service.
+          </p>
+          <p className="text-gray-300">
+            <strong>Refunds.</strong> Subscription fees are charged in advance for
+            each billing period (monthly plans renew on the anniversary of your
+            signup date each month). You may cancel at any time; cancellation stops
+            future renewals, and you retain access through the end of the current
+            paid period.{" "}
+            <strong>
+              No refunds or credits are issued for any partial billing period. If
+              you cancel after a billing period has begun, the fee for that period
+              is non-refundable.
+            </strong>{" "}
+            Nothing in this section limits any rights you have under applicable
+            law.
           </p>
         </section>
 
