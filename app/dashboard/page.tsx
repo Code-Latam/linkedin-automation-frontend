@@ -422,7 +422,7 @@ export default function DashboardPage() {
                   {/* Meeting Maker — stacked: header → desc → price → checkbox → button */}
                   <div className="p-4 bg-white/5 rounded-lg border border-amber-500/30">
                     <h4 className="font-semibold text-white">
-                      🎯 Meeting Maker 14 days free trial
+                      🎯 Meeting Maker
                     </h4>
                     <p className="text-sm text-gray-400">
                       The full AI sales platform — outreach, marketing, and
