@@ -50,7 +50,7 @@ export const pricingText: PricingText = {
       popular: false,
     },
     meetingMaker: {
-      name: "Meeting Maker",
+      name: "Meeting Maker Free 14 days trial",
       price: 199,
       yearlyPrice: 1910,
       managedAddonPrice: 200,
