@@ -72,7 +72,7 @@ export const pricingText: PricingText = {
         "Like and comment automatically on each of their posts",
         "Like and comment automatically on every post that has selected keywords",
         "Like and Answer any comment on your own post automatically",
-        "SEO AI Employee handles articles on website and posting",
+        "Content Manager AI Employee handles articles on website and posting",
         "Unlimited AI marketing team members per account",
         "Priority 24 hours max SLA through email",
         "14-day free trial on the monthly plan — cancel anytime before it ends",
